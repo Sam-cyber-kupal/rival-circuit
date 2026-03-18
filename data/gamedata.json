@@ -1,0 +1,217 @@
+{
+  "game": {
+    "title": "RIVAL CIRCUIT",
+    "subtitle": "Outthink. Outfight. Outlast.",
+    "tagline": "Chess meets Street Fighter meets F-Zero — the ultimate 2-player hybrid battle.",
+    "version": "Concept v1.0",
+    "genre": ["Fighting", "Strategy", "Racing"],
+    "platform": "Android",
+    "engine": "Unity 2022 LTS",
+    "language": "C# / Java (Android layer)",
+    "target": "Hardcore Gamers, Ages 16+",
+    "players": "2 Players (Local / Online)",
+    "monetization": "Free-to-Play, Cosmetics Only"
+  },
+  "overview": {
+    "concept": "RIVAL CIRCUIT is a 2-player Android game where players race through a neon-lit circuit track while engaging in real-time combat and managing a strategic resource layer between laps. Each lap cycle has three distinct phases: the STRATEGY PHASE (place traps, boost stations, and path reroutes on the track using Resource Cards), the RACE PHASE (dash through the circuit at high speed, dodging placed hazards), and the CLASH PHASE (triggered when players occupy the same zone — real-time brawl to win the zone and gain lap advantage). Winning requires mastery across all three domains.",
+    "loop": [
+      "Match starts — both players choose their Fighter on a shared split screen.",
+      "STRATEGY PHASE (20 seconds) — each player places cards on the circuit from their hand.",
+      "RACE PHASE — players race through the modified circuit in real time, reacting to hazards.",
+      "CLASH ZONE — if both players meet, a 10-second real-time brawl determines who passes first.",
+      "Post-lap — resources replenish, new cards are drawn, standings update.",
+      "First to complete 5 laps OR deplete opponent's HP to zero wins the match."
+    ]
+  },
+  "characters": [
+    {
+      "id": "kaito",
+      "name": "KAITO",
+      "title": "The Iron Drifter",
+      "origin": "Osaka, Japan",
+      "archetype": "Brawler / Speed",
+      "color": "#f5d000",
+      "bio": "A disgraced ex-racing champion turned underground street fighter. Kaito fights with raw aggression and unmatched reflexes — his body is a weapon sharpened by a thousand crashes.",
+      "stats": { "speed": 9, "strength": 7, "defense": 5, "strategy": 4, "stamina": 7 },
+      "strengths": ["Fastest base speed on the circuit", "Combo attacks during CLASH deal bonus damage", "Drift mechanic — sharpens turns at high speed with no speed loss"],
+      "weaknesses": ["Low defense — takes extra damage from trap cards", "Small hand size (3 cards) limits strategy options"],
+      "abilities": [
+        { "name": "THUNDER DASH", "type": "Active", "desc": "Burst of speed for 3 seconds — passes through 1 trap without triggering it.", "cost": "2 Energy" },
+        { "name": "COUNTER STRIKE", "type": "Active", "desc": "During CLASH, perfectly timed block triggers an automatic 3-hit counter combo.", "cost": "1 Energy" },
+        { "name": "IRON DRIFT", "type": "Passive", "desc": "Kaito's corners are always tighter. Circuit corners cost 20% less speed loss." },
+        { "name": "LAST LAP RAGE", "type": "Ultimate", "desc": "On the final lap, all stats +2. Duration: entire final lap.", "cost": "Full Energy Bar" }
+      ]
+    },
+    {
+      "id": "senna",
+      "name": "SENNA",
+      "title": "The Circuit Tactician",
+      "origin": "São Paulo, Brazil",
+      "archetype": "Strategist / Control",
+      "color": "#00e5c8",
+      "bio": "A military-trained logistics genius who turned to competitive racing as the ultimate game of dominance. Senna sees the circuit as a battlefield — every card placed is a calculated move.",
+      "stats": { "speed": 5, "strength": 6, "defense": 8, "strategy": 10, "stamina": 7 },
+      "strengths": ["Largest hand size (6 cards) — most flexible strategy phase", "Trap cards placed by Senna deal 50% more damage", "Can preview opponent's next card draw"],
+      "weaknesses": ["Below-average speed — must compensate with superior placement", "CLASH combos are limited — mostly defensive"],
+      "abilities": [
+        { "name": "CIRCUIT LOCK", "type": "Active", "desc": "Temporarily reroutes the track — opponent must take the longer path for 1 lap.", "cost": "3 Energy" },
+        { "name": "SHIELD PULSE", "type": "Active", "desc": "Deploys an energy shield during CLASH. Absorbs next 2 hits.", "cost": "2 Energy" },
+        { "name": "ANALYST", "type": "Passive", "desc": "At the start of each Strategy Phase, Senna sees 1 card from the opponent's hand." },
+        { "name": "TOTAL CONTROL", "type": "Ultimate", "desc": "All traps placed this lap become invisible to the opponent.", "cost": "Full Energy Bar" }
+      ]
+    },
+    {
+      "id": "vex",
+      "name": "VEX",
+      "title": "The Ghost Rider",
+      "origin": "Unknown — Seoul Underground",
+      "archetype": "Assassin / Hybrid",
+      "color": "#9b5fff",
+      "bio": "A masked figure with no verified identity. VEX appears in underground circuits and disappears after every win. Fights dirty, moves fast, and breaks every rulebook ever written.",
+      "stats": { "speed": 8, "strength": 8, "defense": 6, "strategy": 7, "stamina": 5 },
+      "strengths": ["Balanced across all three phases — true hybrid character", "Can steal opponent's placed cards once per lap", "CLASH attacks have 15% chance to inflict Confusion (reversed controls for 2s)"],
+      "weaknesses": ["Low stamina — abilities cost more energy after lap 3", "No Passive ability — must rely entirely on active skill management"],
+      "abilities": [
+        { "name": "GHOST PHASE", "type": "Active", "desc": "VEX becomes untargetable for 1.5 seconds during the race. Passes through 2 traps.", "cost": "2 Energy" },
+        { "name": "CARD SNATCH", "type": "Active", "desc": "During Strategy Phase, steal one random card from opponent's hand.", "cost": "3 Energy" },
+        { "name": "SMOKE STRIKE", "type": "Active", "desc": "During CLASH, release smoke that obscures the opponent's screen for 1.5 seconds.", "cost": "2 Energy" },
+        { "name": "DARK CIRCUIT", "type": "Ultimate", "desc": "For 10 seconds, all of VEX's abilities cost 0 energy.", "cost": "Full Energy Bar" }
+      ]
+    },
+    {
+      "id": "yuki",
+      "name": "YUKI",
+      "title": "The Storm Engineer",
+      "origin": "Hokkaido, Japan",
+      "archetype": "Engineer / Tank",
+      "color": "#ff6a1a",
+      "bio": "A prodigy mechanic who builds her own custom circuit gear mid-race. Yuki doesn't just race the circuit — she rewrites it in real time with gadgets and mechanical traps.",
+      "stats": { "speed": 6, "strength": 9, "defense": 9, "strategy": 8, "stamina": 8 },
+      "strengths": ["Can build unique Gadget Cards not available to other characters", "Highest defense — takes 30% less damage from combat hits", "Can repair trap cards that were triggered (reactivate them)"],
+      "weaknesses": ["Slowest character — lowest base speed stat", "Gadget builds take extra time in Strategy Phase"],
+      "abilities": [
+        { "name": "MECH BOOST", "type": "Active", "desc": "Deploy a speed booster station on the track that only Yuki can use.", "cost": "2 Energy" },
+        { "name": "IRON GUARD", "type": "Active", "desc": "During CLASH, Yuki's next hit deals 2x damage. 1 use per CLASH.", "cost": "2 Energy" },
+        { "name": "REBUILD", "type": "Active", "desc": "Reactivate one of your triggered trap cards on the track.", "cost": "1 Energy" },
+        { "name": "FULL ARSENAL", "type": "Ultimate", "desc": "Place 3 Gadget Cards simultaneously in one Strategy Phase. Ignores normal 2-card placement limit.", "cost": "Full Energy Bar" }
+      ]
+    },
+    {
+      "id": "rex",
+      "name": "REX",
+      "title": "The Warlord",
+      "origin": "Lagos, Nigeria",
+      "archetype": "Berserker / Pressure",
+      "color": "#ff2d55",
+      "bio": "A former military demolitions expert who found peace — ironically — in the chaos of underground circuit brawling. Rex fights with overwhelming force. He doesn't dodge traps. He destroys them.",
+      "stats": { "speed": 7, "strength": 10, "defense": 7, "strategy": 5, "stamina": 9 },
+      "strengths": ["Highest strength — all CLASH hits deal maximum base damage", "Can physically destroy opponent's trap cards during the race (costs 1 Energy)", "Intimidation: opponent's Strategy Phase hand is reduced by 1 card when facing Rex"],
+      "weaknesses": ["Lowest strategy stat — only draws 2 cards per Strategy Phase", "Abilities are very energy-intensive"],
+      "abilities": [
+        { "name": "DEMOLISH", "type": "Active", "desc": "Destroy 1 opponent trap card placed on the circuit. Gain 0.5s speed boost.", "cost": "1 Energy" },
+        { "name": "WAR CRY", "type": "Active", "desc": "During CLASH, all hits in the next 3 seconds deal double damage.", "cost": "3 Energy" },
+        { "name": "BULL RUSH", "type": "Active", "desc": "Charge forward on the track, pushing any obstacle aside. Triggers with animation.", "cost": "2 Energy" },
+        { "name": "TOTAL WAR", "type": "Ultimate", "desc": "For 8 seconds, Rex cannot be slowed, stunned, or confused. All attacks ignore defense buffs.", "cost": "Full Energy Bar" }
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "versus",
+      "name": "VERSUS MODE",
+      "desc": "Direct 2-player battle. Choose your fighter, circuit, and ruleset. Play locally on one device (split controls), via Bluetooth, or WiFi hotspot. No internet required.",
+      "features": ["Split-screen local play", "Bluetooth P2P multiplayer", "WiFi hotspot LAN play", "Online matchmaking (optional)", "Custom match settings (laps, hazard density, banned cards)"]
+    },
+    {
+      "id": "tournament",
+      "name": "TOURNAMENT MODE",
+      "desc": "8-player single-elimination bracket. Can be run locally (pass-and-play per match) or online. Progressive difficulty — later rounds unlock harder circuits and banned character restrictions.",
+      "features": ["8-bracket elimination structure", "Progressive circuit difficulty", "Randomized seeding system", "Trophy rewards for winners", "Local tournament history saved offline"]
+    },
+    {
+      "id": "practice",
+      "name": "TRAINING MODE",
+      "desc": "Master your fighter's abilities, card strategies, and CLASH timing before entering competition. AI opponent with adjustable difficulty. Includes frame data viewer and strategy sandbox.",
+      "features": ["Adjustable AI difficulty (1–10)", "Frame data overlay for CLASH timing", "Card placement strategy sandbox", "Ability cooldown practice mode", "Combo trial challenges"]
+    },
+    {
+      "id": "offline",
+      "name": "OFFLINE MODE",
+      "desc": "All modes playable fully offline. Progress, stats, and unlocks are stored locally. Online features (online matchmaking, global leaderboard) sync automatically when connection is restored.",
+      "features": ["100% offline playable", "Local leaderboard & stats", "Offline unlocks and progression", "Auto-sync when online", "No account required to play"]
+    }
+  ],
+  "systems": [
+    {
+      "name": "CARD SYSTEM",
+      "desc": "Each player holds a hand of Strategy Cards drawn from their character's deck. During the 20-second Strategy Phase, players secretly place up to 2 cards on the circuit map. Cards include: Speed Traps (slow opponent), Booster Pads (help yourself), Reroute Tiles (change the path), Hazard Walls, and character-exclusive Gadget Cards."
+    },
+    {
+      "name": "CLASH SYSTEM",
+      "desc": "When both players enter the same circuit zone, a 10-second CLASH is triggered. The UI shifts to a side-view fighter stance. Players execute attacks using simple 2-button combos. The player who deals more damage (or KOs the opponent) wins the zone and gains lap priority."
+    },
+    {
+      "name": "ENERGY SYSTEM",
+      "desc": "Energy fills during the Race Phase (driving fast, landing card traps) and depletes when using abilities. Managing energy efficiently between Race and CLASH phases is a core skill gap between beginners and experts."
+    },
+    {
+      "name": "LEADERBOARD",
+      "desc": "Local leaderboard stores top 50 match records. Online leaderboard (when connected) ranks players globally by Rival Points earned per win. Ranked by: wins, average lap time, CLASH win ratio, and card efficiency score."
+    },
+    {
+      "name": "REPLAY SYSTEM",
+      "desc": "Every match is recorded and saved locally (up to 30 replays, ~2MB each). Players can watch replays with rewind, frame advance, and a stat overlay showing card placements, energy usage, and CLASH frame data."
+    },
+    {
+      "name": "PROGRESSION",
+      "desc": "No XP grind. Unlocks are achievement-based: win 10 matches with a character = unlock their alt costume. Complete 5 CLASH perfect rounds = unlock new card art. Finish Tournament Mode = unlock hidden character VEX."
+    }
+  ],
+  "controls": {
+    "race": [
+      { "input": "Tilt / Left stick", "action": "Steer" },
+      { "input": "Right thumb hold", "action": "Accelerate" },
+      { "input": "Left thumb tap", "action": "Brake / Drift" },
+      { "input": "Swipe up", "action": "Activate Ability 1" },
+      { "input": "Swipe down", "action": "Activate Ability 2" },
+      { "input": "Double tap screen", "action": "Use Ultimate (when full)" }
+    ],
+    "strategy": [
+      { "input": "Drag card to zone", "action": "Place card on circuit" },
+      { "input": "Tap card", "action": "Preview card effect" },
+      { "input": "Swipe card away", "action": "Discard card" },
+      { "input": "Hold card", "action": "View full card details" }
+    ],
+    "clash": [
+      { "input": "Tap left button", "action": "Light attack" },
+      { "input": "Tap right button", "action": "Heavy attack" },
+      { "input": "Swipe left/right", "action": "Dodge" },
+      { "input": "Hold left + tap right", "action": "Combo starter" },
+      { "input": "Swipe up", "action": "Block" }
+    ]
+  },
+  "tech": {
+    "engine": "Unity 2022.3 LTS",
+    "language": "C# (Unity), Java/Kotlin (Android wrapper)",
+    "networking": "Mirror Networking (LAN/Bluetooth), Photon Fusion (Online)",
+    "backend": "PHP 8.2 + MySQL (Leaderboard API, Replay storage)",
+    "frontend": "HTML5 + CSS3 + Vanilla JS (companion web app / stats viewer)",
+    "storage": "SQLite (local on-device), JSON flat files (replay data)",
+    "build": "Android APK — min SDK 21 (Android 5.0+), target SDK 34",
+    "size": "Target < 80MB install size",
+    "performance": "Stable 60fps target on mid-range (SD660+), 30fps floor on low-end (SD450+)",
+    "offline": "Fully functional offline — no network calls required for core gameplay"
+  },
+  "monetization": {
+    "model": "Free-to-Play, Cosmetics Only",
+    "principles": ["No pay-to-win elements — ever", "All characters unlockable through gameplay", "No loot boxes or random monetization", "No ads during gameplay — only optional rewarded ads on results screen"],
+    "items": [
+      { "name": "Circuit Skins", "desc": "Visual themes for the race track — neon, retro, cyber, etc.", "price": "₱49–₱149" },
+      { "name": "Fighter Alt Costumes", "desc": "Additional visual styles for each character.", "price": "₱29–₱99" },
+      { "name": "Card Art Packs", "desc": "Alternate artwork for Strategy Cards. Same mechanics, different look.", "price": "₱49" },
+      { "name": "Replay Themes", "desc": "Custom UI overlays for the Replay viewer.", "price": "₱29" },
+      { "name": "Sound Packs", "desc": "Alternate SFX and voice packs for fighters.", "price": "₱49–₱99" }
+    ],
+    "earnable": "All gameplay content (characters, cards, game modes) is 100% earnable through play. Cosmetics can also be unlocked via Achievement Challenges — no purchase required."
+  }
+}
